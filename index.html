@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    h2 {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.3);
+      border-bottom: 2px solid #fff;
+      margin: 0;
+    }
+    .container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: rgba(255,255,255,0.1);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+      background: rgba(255,255,255,0.9);
+      color: #000;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #dd2476, #ff512f);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h2>Admin Panel - Update Live Page</h2>
+  <div class="container">
+    <label>Banner Text:</label>
+    <input type="text" id="bannerText">
+
+    <label>Play Now Link:</label>
+    <input type="text" id="playLink">
+
+    <label>Subscribe Link:</label>
+    <input type="text" id="subscribeLink">
+
+    <label>Live Score Link:</label>
+    <input type="text" id="liveScoreLink">
+
+    <button onclick="updateFirebase()">Update</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB_LaFUz-1QB_k4mEiODndjqdcYDbPFr2M",
+      authDomain: "config-v9.firebaseapp.com",
+      databaseURL: "https://config-v9-default-rtdb.firebaseio.com",
+      projectId: "config-v9",
+      storageBucket: "config-v9.firebasestorage.app",
+      messagingSenderId: "985111908826",
+      appId: "1:985111908826:android:6789725f8b3ba06080b0e3"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    // Load current values
+    firebase.database().ref('livePage').once('value').then(snapshot => {
+      const data = snapshot.val();
+      document.getElementById('bannerText').value = data.bannerText;
+      document.getElementById('playLink').value = data.playLink;
+      document.getElementById('subscribeLink').value = data.subscribeLink;
+      document.getElementById('liveScoreLink').value = data.liveScoreLink;
+    });
+
+    function updateFirebase() {
+      const bannerText = document.getElementById('bannerText').value;
+      const playLink = document.getElementById('playLink').value;
+      const subscribeLink = document.getElementById('subscribeLink').value;
+      const liveScoreLink = document.getElementById('liveScoreLink').value;
+
+      firebase.database().ref('livePage').set({
+        bannerText,
+        playLink,
+        subscribeLink,
+        liveScoreLink
+      }).then(() => alert("Updated successfully!"));
+    }
+  </script>
+</body>
+</html>
